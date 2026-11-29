@@ -10,10 +10,10 @@ const LINKEDIN = "https://www.linkedin.com/in/maxim-kozlovskiy";
 const GITHUB = "https://github.com/Maxim-Koz";
 const HOW_IT_WORKS = "/projects/fourier-transforms";
 
-const portraits = import.meta.glob<ImageMetadata>(
-	"../assets/portrait.{jpg,jpeg,png,webp}",
-	{ eager: true, import: "default" },
-);
+const portraits = import.meta.glob<ImageMetadata>("../assets/LI_profile.jpg", {
+	eager: true,
+	import: "default",
+});
 const portrait = Object.values(portraits)[0];
 
 // Feather-style icons (24x24, stroke only)
