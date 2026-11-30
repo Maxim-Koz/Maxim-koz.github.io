@@ -7,9 +7,14 @@ import ThemeToggle from "./ThemeToggle.astro";
 <header>
 	<nav>
 		<h2>
-			<a href="/">
-				{SITE_TITLE}
-				<span class="dot">.</span>
+			<a href="/" aria-label={SITE_TITLE}>
+				<span class="full">
+					{SITE_TITLE}
+					<span class="dot">.</span>
+				</span>
+				<span class="short" aria-hidden="true">
+					MK<span class="dot">.</span>
+				</span>
 			</a>
 		</h2>
 		<div class="internal-links">
@@ -18,7 +23,9 @@ import ThemeToggle from "./ThemeToggle.astro";
 			<HeaderLink href="/tutoring">Tutoring</HeaderLink>
 		</div>
 		<div class="actions">
-			<ThemeToggle />
+			<div class="toggle">
+				<ThemeToggle />
+			</div>
 			<div class="social-links">
 				<a
 					href="https://www.linkedin.com/in/maxim-kozlovskiy"
@@ -75,6 +82,9 @@ import ThemeToggle from "./ThemeToggle.astro";
 	.dot {
 		color: var(--fourier);
 	}
+	.short {
+		display: none;
+	}
 	nav {
 		display: flex;
 		align-items: center;
@@ -111,9 +121,68 @@ import ThemeToggle from "./ThemeToggle.astro";
 	.social-links a:focus-visible {
 		color: var(--accent);
 	}
+	/* ---------- Tablets / phones: stay on one row ---------- */
 	@media (max-width: 720px) {
 		.social-links {
 			display: none;
+		}
+		nav {
+			gap: 0.5rem;
+		}
+		.full {
+			display: none;
+		}
+		.short {
+			display: inline;
+		}
+		nav h2 {
+			font-size: 1.4em;
+			white-space: nowrap;
+		}
+		.internal-links {
+			display: flex;
+			font-size: 0.9em;
+		}
+		/* HeaderLink renders its own <a>, so reach into it */
+		.internal-links :global(a) {
+			padding: 1em 0.45em;
+		}
+		.actions {
+			gap: 0.5rem;
+		}
+		/* scale the theme toggle down a little */
+		.toggle {
+			display: flex;
+			zoom: 0.85;
+		}
+	}
+
+	/* ---------- Phones: tighten everything so it fits ~360-390px ---------- */
+	@media (max-width: 480px) {
+		header {
+			padding: 0 0.75em;
+		}
+		nav {
+			gap: 0.25rem;
+		}
+		nav h2 {
+			font-size: 1.2em;
+		}
+		nav h2 a {
+			padding: 1em 0.25em 1em 0;
+		}
+		.internal-links {
+			min-width: 0;
+			font-size: 0.85em;
+		}
+		.internal-links :global(a) {
+			padding: 1em 0.35em;
+		}
+		.actions {
+			gap: 0.25rem;
+		}
+		.toggle {
+			zoom: 0.75;
 		}
 	}
 </style>

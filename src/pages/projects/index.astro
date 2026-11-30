@@ -139,6 +139,7 @@ const hasProjects = allProjects.length > 0;
 <style>
 	main {
 		width: 840px;
+		max-width: 100%;
 	}
 
 	/* ---------- Intro and empty state ---------- */
@@ -360,18 +361,40 @@ const hasProjects = allProjects.length > 0;
 		filter: grayscale(calc(1 - var(--focus)));
 	}
 
+	/* ---------- Tablets / large phones ---------- */
 	@media (max-width: 720px) {
 		.intro {
 			font-size: 1em;
 		}
+		.empty {
+			margin-top: 2rem;
+			padding: 2rem 1.25rem;
+			border-radius: 18px;
+		}
+		.section-label {
+			margin-top: 2rem;
+		}
+		.timeline-label {
+			margin-top: 2.5rem;
+		}
 		.pinned-grid {
 			grid-template-columns: 1fr;
+			gap: 1.25rem;
+		}
+		.pinned-card {
+			border-radius: 18px;
 		}
 		.pinned-card .body {
 			padding: 1rem 1.1rem 1.2rem;
 		}
 		.timeline {
+			margin-top: 1.25rem;
 			padding-left: 2.25rem;
+		}
+		/* cards no longer need half a screen each on a phone */
+		.project {
+			min-height: 0;
+			padding: 0.9rem 0;
 		}
 		.dot {
 			left: calc(var(--line-x) - 2.25rem - 6px);
@@ -379,12 +402,54 @@ const hasProjects = allProjects.length > 0;
 		.card {
 			padding: 1.1rem;
 			gap: 1rem;
+			border-radius: 18px;
+			/* keep unfocused cards readable */
+			opacity: calc(0.55 + 0.45 * var(--focus));
 		}
 		.card.has-thumb {
 			grid-template-columns: 1fr;
 		}
 		.card.has-thumb .thumb {
 			order: -1;
+		}
+	}
+
+	/* ---------- Phones ---------- */
+	@media (max-width: 480px) {
+		.intro {
+			line-height: 1.65;
+			text-wrap: balance;
+		}
+		.title {
+			font-size: 1.3em;
+		}
+		.description {
+			font-size: 0.95em;
+		}
+		.cta {
+			margin-top: 0.75rem;
+			padding: 0.35rem 0;
+			font-size: 0.9em;
+		}
+		.pinned-card .cta {
+			padding-top: 0.75rem;
+		}
+		.pinned-card .body {
+			padding: 0.9rem 1rem 1.1rem;
+		}
+		.timeline {
+			--line-x: 0.4rem;
+			padding-left: 1.75rem;
+		}
+		.dot {
+			left: calc(var(--line-x) - 1.75rem - 6px);
+		}
+		.card {
+			padding: 0.95rem;
+			border-radius: 16px;
+		}
+		.card .thumb {
+			border-radius: 10px;
 		}
 	}
 

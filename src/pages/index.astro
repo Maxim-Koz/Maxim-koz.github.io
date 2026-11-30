@@ -229,6 +229,8 @@ const areas = [
 		font-weight: 600;
 		line-height: 1.2;
 		text-decoration: none;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		transition:
 			background 0.15s ease,
 			border-color 0.15s ease;
@@ -307,7 +309,7 @@ const areas = [
 
 	.areas {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
 		gap: 1.25rem;
 	}
 	.area {
@@ -407,7 +409,7 @@ const areas = [
 		justify-content: center;
 	}
 
-	/* ---------- Small screens ---------- */
+	/* ---------- Tablets / large phones ---------- */
 	@media (max-width: 800px) {
 		.hero,
 		.feature,
@@ -415,13 +417,99 @@ const areas = [
 			grid-template-columns: 1fr;
 			gap: 2rem;
 		}
+		.hero {
+			padding: 0 0 1rem;
+		}
 		.portrait {
 			order: -1;
 			justify-self: center;
 			width: min(70%, 260px);
+			/* room for the offset outline so it never causes sideways scroll */
+			margin: 0 14px 14px 14px;
+		}
+		.lead {
+			max-width: none;
+		}
+		.section {
+			margin-top: 3.5rem;
 		}
 		.feature {
 			padding: 1.5rem;
+			border-radius: 22px;
+		}
+		.contact {
+			padding: 2.5rem 1rem 1rem;
+		}
+	}
+
+	/* ---------- Phones ---------- */
+	@media (max-width: 520px) {
+		.hero h1 {
+			font-size: clamp(2rem, 9.5vw, 2.4rem);
+			text-wrap: balance;
+		}
+		.lead {
+			font-size: 1.02em;
+			line-height: 1.65;
+		}
+		.eyebrow {
+			font-size: 0.72em;
+			letter-spacing: 0.1em;
+		}
+		.portrait {
+			width: min(62%, 230px);
+		}
+		.portrait::before,
+		.portrait-frame {
+			border-radius: 22px;
+		}
+
+		/* compact pill buttons that sit side by side and wrap if needed */
+		.actions {
+			gap: 0.5rem;
+			margin-top: 1.25rem;
+		}
+		.btn {
+			padding: 0.5rem 0.95rem;
+			font-size: 0.78em;
+		}
+
+		.section {
+			margin-top: 3rem;
+		}
+		.section h2 {
+			margin-bottom: 1rem;
+			text-wrap: balance;
+		}
+		.areas {
+			gap: 1rem;
+		}
+		.area {
+			padding: 1.25rem;
+			border-radius: 18px;
+		}
+		.area p,
+		.feature-text p:not(.eyebrow),
+		.sketch-text p:not(.eyebrow) {
+			font-size: 0.95em;
+		}
+		.more {
+			display: inline-block;
+			padding: 0.4rem 0;
+			font-size: 0.95em;
+		}
+
+		.feature {
+			gap: 1.5rem;
+			padding: 1.1rem;
+			border-radius: 18px;
+		}
+		.sketch-section {
+			gap: 1.5rem;
+		}
+
+		.contact {
+			padding: 2rem 0 0.5rem;
 		}
 	}
 </style>

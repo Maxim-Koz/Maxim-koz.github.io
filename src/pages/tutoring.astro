@@ -286,6 +286,8 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent("Maths Tutoring Enq
 		font-weight: 600;
 		line-height: 1.2;
 		text-decoration: none;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		transition:
 			background 0.15s ease,
 			border-color 0.15s ease;
@@ -493,9 +495,20 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent("Maths Tutoring Enq
 		justify-content: center;
 	}
 
+	/* ---------- Tablets / large phones ---------- */
 	@media (max-width: 640px) {
+		.hero {
+			min-height: 0;
+			padding: 0.5rem 0 0;
+		}
+		.lead {
+			max-width: none;
+		}
 		.section {
-			margin-top: 5.5rem;
+			margin-top: 4rem;
+		}
+		.section h2 {
+			margin-bottom: 1.75rem;
 		}
 		.row,
 		.row-large {
@@ -505,12 +518,90 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent("Maths Tutoring Enq
 		}
 		.price {
 			text-align: left;
+			margin-top: 0.25rem;
 		}
 		.about-wrap {
 			flex-direction: column;
+			margin: 0 0 2rem;
 		}
 		.enquire {
 			padding: 2.5rem 1.25rem;
+			border-radius: 22px;
+		}
+	}
+
+	/* ---------- Phones ---------- */
+	@media (max-width: 480px) {
+		.hero h1 {
+			font-size: clamp(2.1rem, 10vw, 2.6rem);
+			text-wrap: balance;
+		}
+		.lead {
+			font-size: 1.05em;
+			line-height: 1.65;
+		}
+		.eyebrow {
+			font-size: 0.72em;
+			letter-spacing: 0.1em;
+		}
+		.taster {
+			margin-top: 1rem;
+		}
+
+		/* compact pill buttons that sit side by side and wrap if needed */
+		.actions {
+			gap: 0.5rem;
+			margin-top: 1.5rem;
+		}
+		.btn {
+			padding: 0.5rem 0.95rem;
+			font-size: 0.78em;
+		}
+
+		.section {
+			margin-top: 3.25rem;
+		}
+		.section h2 {
+			margin-bottom: 1.25rem;
+			text-wrap: balance;
+		}
+		.row,
+		.row-large {
+			padding: 1.1rem 0;
+		}
+		.row-large h3 {
+			font-size: 1.2em;
+		}
+		.row p {
+			font-size: 0.95em;
+		}
+		.facts dd {
+			font-size: 1.05em;
+			line-height: 1.4;
+		}
+		.photo {
+			width: 96px;
+			height: 96px;
+		}
+		.about {
+			font-size: 1em;
+		}
+		.steps {
+			gap: 1.75rem;
+		}
+		.step p {
+			font-size: 0.95em;
+		}
+		.quote {
+			padding: 1.1rem;
+			border-radius: 16px;
+		}
+		.enquire {
+			padding: 2rem 1rem;
+			border-radius: 18px;
+		}
+		.enquire p {
+			font-size: 0.95em;
 		}
 	}
 </style>
